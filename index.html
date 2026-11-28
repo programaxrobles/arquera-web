@@ -441,11 +441,11 @@ main:not([hidden])~footer{border-radius:var(--R)}
 
 /* ----- «Últimas campañas»: se queda fija, las palabras se separan, el titular encoge y las fotos caen una encima de otra ----- */
 #feat{overflow:clip;padding-top:0;padding-bottom:0}
-.fsc{height:210vh;height:210svh}
-.fst{position:sticky;top:0;height:100vh;height:100svh;padding-top:3.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(1.5rem,4vh,3rem)}
+.fsc{height:auto}
+.fst{display:flex;padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,6vw,5rem);flex-direction:column;justify-content:center;align-items:center;gap:clamp(1.2rem,3vw,2.2rem)}
 .fst .wrap{width:100%}
 #feat .wrap h2.spl{display:flex;justify-content:center;align-items:center;white-space:nowrap;--p:0;margin:0;transform-origin:50% 50%;will-change:transform}
-.stk{position:relative;flex:none;width:calc(var(--p)*3.9em);height:calc(1em + var(--p)*3.25em);margin:0 .13em}
+.stk{position:relative;flex:none;width:calc(var(--p)*3.9em);height:1em;margin:0 .13em}.fst>.wrap{display:flex;align-items:center;justify-content:center}
 #feat .wrap h2.spl{font-size:min(calc(var(--t1)*1.6),12vw)!important}@media(max-width:700px){#feat .wrap h2.spl{font-size:9.4vw!important}}
 .stk .pc{position:absolute;left:50%;top:50%;width:3.4em;aspect-ratio:.8;margin:-2.125em 0 0 -1.7em;border-radius:.14em;overflow:hidden;box-shadow:0 .08em .3em rgba(7,23,76,.28);opacity:0;will-change:transform,opacity}
 .stk .pc>span{position:relative;display:block;width:100%;height:100%}
@@ -1221,11 +1221,11 @@ document.querySelectorAll('#tm .rc').forEach((c,k)=>{c.style.setProperty('--k',k
 // ===== «Últimas campañas»: escena fija. 1) se separan las palabras y el titular encoge para ocupar lo mismo; 2) las fotos caen una a una =====
 (function(){const sc=$('#fsc'),h=$('#fth'),st=$('#stk'),F=P.filter(p=>p.feat&&p.thumb),R=[-6,5,-3,7,-8,3,-4,6,-2],G=3.9;if(!F.length)return;
 st.innerHTML=F.map(p=>`<span class="pc"><span><img class="ph" src="${p.thumb}" alt="" loading="lazy" decoding="async">${p.logo?`<img class="lo" src="${p.logo}" alt="" style="--ls:${p.ls||1}">`:`<b>${p.brand}</b>`}</span></span>`).join('');
-const C=[...st.children],n=C.length;let k=0;const meas=()=>{const w=[...h.children].filter(e=>e!==st).reduce((a,e)=>a+e.offsetWidth,0),fs=parseFloat(getComputedStyle(h).fontSize);k=w/fs+.26};
+const C=[...st.children],n=C.length;let k=0;const meas=()=>{const w=[...h.children].filter(e=>e!==st).reduce((a,e)=>a+e.offsetWidth,0),fs=parseFloat(getComputedStyle(h).fontSize);k=w/fs+.26;h.parentNode.style.height=(4.5*fs*k/(k+G)).toFixed(0)+'px'};
 const draw=(a,b)=>{h.style.setProperty('--p',a.toFixed(3));h.style.transform=`scale(${(k/(k+G*a)).toFixed(4)})`;
 C.forEach((c,i)=>{const t=clamp01(b*n-i),e=1-Math.pow(1-t,3),r=R[i%R.length];if(t===c._t)return;c._t=t;c.style.zIndex=i+1;c.style.opacity=t?Math.min(1,t*2.5).toFixed(2):0;
-c.style.transform=`translate(${((i%3-1)*.05).toFixed(3)}em,${(-(1-e)*2.4).toFixed(3)}em) rotate(${(r*(.4+.6*e)+(1-e)*r*2.5).toFixed(2)}deg) scale(${(1.35-.35*e).toFixed(3)})`})};
-const f=()=>{const r=sc.getBoundingClientRect(),H=innerHeight,q=clamp01(-r.top/Math.max(1,r.height-H));draw(clamp01(q/.3),clamp01((q-.18)/.72))};
+c.style.transform=`translate(${((i%3-1)*.05).toFixed(3)}em,${(-(1-e)*1.3).toFixed(3)}em) rotate(${(r*(.4+.6*e)+(1-e)*r*2.5).toFixed(2)}deg) scale(${(1.35-.35*e).toFixed(3)})`})};
+const f=()=>{const r=h.getBoundingClientRect(),H=innerHeight,q=clamp01((H*.92-(r.top+r.height/2))/(H*.62));draw(clamp01(q/.3),clamp01((q-.18)/.72))};
 addEventListener('resize',()=>{meas();f()});(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{meas();f()});meas();
 if(RM){draw(1,1);return}scrubs.push(f);f()})();
 // ===== Contacto: letras, foco de luz, botón magnético y diana =====
