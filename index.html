@@ -355,6 +355,14 @@ main:not([hidden])~footer{border-radius:var(--R)}
 /* ----- Aviso de cookies ----- */
 #ck{animation:ckin .3s var(--ease-out) 1s backwards}
 @keyframes ckin{from{opacity:0;transform:translateY(14px)}}
+/* Aviso de cookies en píldora flotante, centrada abajo y discreta */
+#ck{left:0;right:0;margin-inline:auto;width:fit-content;max-width:min(560px,calc(100vw - 32px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:rgba(14,14,48,.74);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:.35rem .35rem .35rem 1.1rem;gap:.8rem;flex-wrap:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#ck[hidden]{display:none}
+#ck p{font-size:.8rem;line-height:1.3;flex:1 1 auto;opacity:.92}
+#ck a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+#ck button{background:linear-gradient(135deg,#FF5A1F,#FF9A3C);color:#fff;font-weight:600;min-height:40px;padding:.5rem 1.15rem;white-space:nowrap;cursor:pointer;transition:transform .15s var(--ease-out)}
+#ck button:active{transform:scale(.96)}
+@media (max-width:480px){#ck{border-radius:22px;padding:.45rem .45rem .45rem 1rem}#ck p{font-size:.75rem}}
 
 /* ----- Aparición al hacer scroll ----- */
 .js .rv{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease-base),transform 1.1s var(--ease-base);transition-delay:var(--rd,0s)}
@@ -443,7 +451,7 @@ main:not([hidden])~footer{border-radius:var(--R)}
 <main id="pp" class="page" hidden><div class="wrap"><a class="back" href="#work">← Volver al portfolio</a><div class="vrow" id="vrow"><div class="vid" id="pvid"></div><div class="vids" id="pmore" hidden></div></div><div class="pi"><h1 id="ptt"></h1><p id="pmeta"></p><div class="plinks" id="plinks"></div></div><p class="sub" id="pdesc"></p><div id="psecs"></div><nav class="pn" aria-label="Proyectos"><a id="pprev" href="#"></a><a id="pnext" href="#"></a></nav></div></main><main id="sp" class="page" hidden><div class="wrap"><a class="back" href="#servicios">← Volver a servicios</a><div class="spt"><span>Servicios</span><span id="scount"></span></div><h1 id="stt"></h1><div class="smedia" id="smed"></div><div class="swork" id="swork"><h2>Proyectos</h2><div class="pg" id="sps"></div></div><a class="cta2" href="#contact">Hablemos de tu proyecto <span aria-hidden="true"><b>→</b><b>→</b></span></a><nav class="pn" aria-label="Servicios"><a id="sprev" href="#"></a><a id="snext" href="#"></a></nav></div></main>
 <main id="sec" class="page" hidden><div class="wrap sech"><a class="back" href="#hero">← Volver a la web</a><h1 id="sectt"></h1></div><div id="secbody"></div></main>
 <main id="lp" class="page lgl" hidden><div class="wrap"><a class="back" href="#hero">← Volver a la web</a><div id="lgbody"></div></div></main><footer><div class="wrap"><i class="fbig" id="fbig" aria-hidden="true"></i></div><div class="wrap fw"><span class="lg" role="img" aria-label="Arquera productora creativa" style="--m:url(media/arquera-logo-texto.png);--r:5.4645;width:170px"></span><nav class="fl2" aria-label="Información legal"><a href="#legal-terminos">Términos legales</a><a href="#legal-privacidad">Política de privacidad</a><a href="#legal-cookies">Cookies</a><button id="ckb">Gestionar cookies</button><a href="https://www.instagram.com/arqueraprod/" target="_blank" rel="noopener">Instagram ↗</a><span>© <span id="yr"></span> Arquera</span><a href="#hero">Volver arriba</a></nav></div></footer>
-<div id="ck" role="region" aria-label="Aviso de cookies" hidden><p>Esta web solo usa almacenamiento técnico necesario. <a href="#legal-cookies">Más información</a></p><button id="cka">Entendido</button></div>
+<div id="ck" role="region" aria-label="Aviso de cookies" hidden><p>Solo usamos cookies técnicas necesarias. <a href="#legal-cookies">Más info</a></p><button id="cka">Aceptar</button></div>
 <script>/* logo-glass: motor del logo 3D, incluido aquí para que la web funcione como un solo archivo */
 /* logo-glass — incluye Three.js r170 (MIT, (c) three.js authors) */
 (function(){
