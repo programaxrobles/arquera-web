@@ -441,16 +441,17 @@ main:not([hidden])~footer{border-radius:var(--R)}
 
 /* ----- «Últimas campañas»: se queda fija, las palabras se separan, el titular encoge y las fotos caen una encima de otra ----- */
 #feat{overflow:clip;padding-top:0;padding-bottom:0}
-.fsc{height:300vh;height:300svh}
-.fst{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(4.5rem,11vh,7.5rem)}
+.fsc{height:210vh;height:210svh}
+.fst{position:sticky;top:0;height:100vh;height:100svh;padding-top:3.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(1.5rem,4vh,3rem)}
 .fst .wrap{width:100%}
 #feat .wrap h2.spl{display:flex;justify-content:center;align-items:center;white-space:nowrap;--p:0;margin:0;transform-origin:50% 50%;will-change:transform}
-.stk{position:relative;flex:none;width:calc(var(--p)*2.1em);height:1em;margin:0 .13em}
-.stk .pc{position:absolute;left:50%;top:50%;width:1.5em;aspect-ratio:.8;margin:-1.03em 0 0 -.75em;padding:.045em .045em .2em;background:#fff;border-radius:.07em;box-shadow:0 .05em .18em rgba(7,23,76,.3);opacity:0;will-change:transform,opacity}
-.stk .pc>span{position:relative;display:block;width:100%;height:100%;border-radius:.045em;overflow:hidden}
+.stk{position:relative;flex:none;width:calc(var(--p)*3.9em);height:calc(1em + var(--p)*3.25em);margin:0 .13em}
+#feat .wrap h2.spl{font-size:min(calc(var(--t1)*1.6),12vw)!important}@media(max-width:700px){#feat .wrap h2.spl{font-size:9.4vw!important}}
+.stk .pc{position:absolute;left:50%;top:50%;width:3.4em;aspect-ratio:.8;margin:-2.125em 0 0 -1.7em;border-radius:.14em;overflow:hidden;box-shadow:0 .08em .3em rgba(7,23,76,.28);opacity:0;will-change:transform,opacity}
+.stk .pc>span{position:relative;display:block;width:100%;height:100%}
 .stk .pc img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stk .pc>span::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,11,38,.08),rgba(3,11,38,.42))}
-.stk .pc img.lo{position:absolute;z-index:1;left:50%;top:50%;width:68%;height:34%;object-fit:contain;translate:-50% -50%;scale:var(--ls,1)}
+.stk .pc img.lo{position:absolute;z-index:1;left:50%;top:50%;width:62%;height:28%;object-fit:contain;translate:-50% -50%;scale:var(--ls,1)}
 .stk .pc b{position:absolute;z-index:1;left:0;right:0;top:50%;translate:0 -50%;text-align:center;color:#fff;font-size:.16em;letter-spacing:-.03em}
 #feat .cta{margin:0}
 
@@ -1218,12 +1219,12 @@ fillOnScroll(h,L,.9,.5);nearLetters(sec,L,{rad:190,lift:18,hot:'#3A4BFF'});spot(
 document.querySelectorAll('#tm .rc').forEach((c,k)=>{c.style.setProperty('--k',k);if(FINE)tilt(c)})})();
 
 // ===== «Últimas campañas»: escena fija. 1) se separan las palabras y el titular encoge para ocupar lo mismo; 2) las fotos caen una a una =====
-(function(){const sc=$('#fsc'),h=$('#fth'),st=$('#stk'),F=P.filter(p=>p.feat&&p.thumb),R=[-7,6,-3,9,-10,4,-5,8,-2],G=2.1;if(!F.length)return;
+(function(){const sc=$('#fsc'),h=$('#fth'),st=$('#stk'),F=P.filter(p=>p.feat&&p.thumb),R=[-6,5,-3,7,-8,3,-4,6,-2],G=3.9;if(!F.length)return;
 st.innerHTML=F.map(p=>`<span class="pc"><span><img class="ph" src="${p.thumb}" alt="" loading="lazy" decoding="async">${p.logo?`<img class="lo" src="${p.logo}" alt="" style="--ls:${p.ls||1}">`:`<b>${p.brand}</b>`}</span></span>`).join('');
 const C=[...st.children],n=C.length;let k=0;const meas=()=>{const w=[...h.children].filter(e=>e!==st).reduce((a,e)=>a+e.offsetWidth,0),fs=parseFloat(getComputedStyle(h).fontSize);k=w/fs+.26};
 const draw=(a,b)=>{h.style.setProperty('--p',a.toFixed(3));h.style.transform=`scale(${(k/(k+G*a)).toFixed(4)})`;
 C.forEach((c,i)=>{const t=clamp01(b*n-i),e=1-Math.pow(1-t,3),r=R[i%R.length];if(t===c._t)return;c._t=t;c.style.zIndex=i+1;c.style.opacity=t?Math.min(1,t*2.5).toFixed(2):0;
-c.style.transform=`translate(${((i%3-1)*.03).toFixed(3)}em,${(-(1-e)*1.6).toFixed(3)}em) rotate(${(r*(.4+.6*e)+(1-e)*r*2.5).toFixed(2)}deg) scale(${(1.35-.35*e).toFixed(3)})`})};
+c.style.transform=`translate(${((i%3-1)*.05).toFixed(3)}em,${(-(1-e)*2.4).toFixed(3)}em) rotate(${(r*(.4+.6*e)+(1-e)*r*2.5).toFixed(2)}deg) scale(${(1.35-.35*e).toFixed(3)})`})};
 const f=()=>{const r=sc.getBoundingClientRect(),H=innerHeight,q=clamp01(-r.top/Math.max(1,r.height-H));draw(clamp01(q/.3),clamp01((q-.18)/.72))};
 addEventListener('resize',()=>{meas();f()});(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{meas();f()});meas();
 if(RM){draw(1,1);return}scrubs.push(f);f()})();
