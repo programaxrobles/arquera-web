@@ -475,3 +475,4 @@ logo-glass:not(:defined){display:block;background:url(/media/arquera-logo-3d-pos
 .nogl .fallback{--m:url(/media/arquera-logo-3d-reserva.png)}
 footer .fl2+.fl2{flex-basis:100%}
 a.pc{text-decoration:none}
+.ckb2{display:flex;gap:.5rem}#ck button.no{background:none;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
